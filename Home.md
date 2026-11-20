@@ -1,6 +1,6 @@
 # CS2310 Group 11 — LuxAnalytics: Luxury Clienteling & RFM Analytics Engine
 
-**GitHub Repository:** https://github.com/subyslair/LuxAnalytics
+**GitHub Repository:** [https://github.com/subyslair/LuxAnalytics](https://github.com/subyslair/LuxAnalytics)
 
 ---
 
@@ -32,6 +32,36 @@ The codebase is split into modular header contracts (`include/`) and implementat
 
 ### Build
 ```bash
-git clone [https://github.com/subyslair/LuxAnalytics.git](https://github.com/subyslair/LuxAnalytics.git)
+git clone https://github.com/subyslair/LuxAnalytics.git
 cd LuxAnalytics
 make
+```
+
+### Run (Default Settings)
+```bash
+./lux_engine --input data/luxury_5k.csv
+```
+
+### Run (Custom Luxury House Weights & 4 Clusters)
+```bash
+./lux_engine --input data/luxury_5k.csv --weights 0.25,0.15,0.60 --clusters 4 --output data/vip_report.csv
+```
+
+### Run Automated Unit & Integration Tests
+```bash
+make -f Makefile.integration check
+```
+
+## 5. Verified Sample Output (`data/luxury_5k.csv`)
+Running the engine on our 5,000-receipt dataset segments **1,085 unique clients** into four actionable tiers:
+* **Ultra-VIC:** 214 clients
+* **VIC:** 291 clients
+* **At-Risk Patron:** 196 clients
+* **Entry Client:** 384 clients
+
+### Example Client Recommendations
+| Customer ID | Recency (Days) | Frequency | Monetary ($) | RFM Score | Cluster | Luxury Tier | Recommended Action |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- | :--- |
+| `Peter` | 14 | 2 | 67,000.00 | 0.68 | 1 | **Ultra-VIC** | Invite to private salon preview and limited-edition viewing |
+| `Jenny` | 314 | 2 | 30,500.00 | 0.41 | 2 | **At-Risk Patron** | Assign senior stylist for personal outreach |
+| `Marcus` | 12 | 1 | 450.00 | 0.30 | 1 | **Entry Client** | Offer seasonal digital lookbook with appropriate consent |
